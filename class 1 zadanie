@@ -1,0 +1,47 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+
+
+    class LinearEquation
+    {
+        public double first;
+        public double second;
+
+        public void Read()
+        {
+            Console.Write("Введите A: ");
+            first = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Введите B: ");
+            second = Convert.ToDouble(Console.ReadLine());
+        }
+
+        public void Display()
+        {
+            Console.WriteLine($"y = {first}x + {second}");
+        }
+
+        public string Function()
+        {
+            if (first == 0)
+            {
+                if (second == 0)
+                    return "Бесконечно решений";
+                else
+                    return "Нет решений";
+            }
+            else
+            {
+                double x = -second / first;
+                return x.ToString();
+            }
+        }
+    }
+}
