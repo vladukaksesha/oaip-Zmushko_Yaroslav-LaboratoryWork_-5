@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+
+
+    using System;
+
+    class SimpleTriangle
+    {
+        public double a, b, c;
+
+    
+        public void Input()
+        {
+            Console.WriteLine("Введите 3 стороны треугольника:");
+            a = double.Parse(Console.ReadLine());
+            b = double.Parse(Console.ReadLine());
+            c = double.Parse(Console.ReadLine());
+
+            if (a + b <= c  a + c <= b  b + c <= a)
+            {
+                Console.WriteLine("Ошибка: такой треугольник не существует!");
+                Console.WriteLine("Повторите ввод:");
+                Input();
+            }
+        }
+
+        public double Perimeter() => a + b + c;
+
+     
+        public double Area()
+        {
+            double p = Perimeter() / 2;
+            return Math.Sqrt(p * (p - a) * (p - b) * (p - c));
+        }
+
+        public void Type()
+        {
+            if (a == b && b == c)
+                Console.WriteLine("Равносторонний");
+            else if (a == b || b == c || a == c)
+                Console.WriteLine("Равнобедренный");
+            else if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a)
+                Console.WriteLine("Прямоугольный");
+            else
+                Console.WriteLine("Разносторонний");
+        }
+    }
+
+}
