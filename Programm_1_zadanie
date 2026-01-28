@@ -1,0 +1,15 @@
+using ConsoleApp9;
+
+class Program
+{
+    static void Main()
+    {
+        LinearEquation eq = new LinearEquation();
+
+        eq.Read();
+        eq.Display();
+
+        string result = eq.Function();
+        Console.WriteLine($"Корень уравнения: {result}");
+    }
+}
