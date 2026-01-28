@@ -1,0 +1,16 @@
+using ConsoleApp9;
+
+class Program
+{
+
+        static void Main()
+        {
+            SimpleTriangle t = new SimpleTriangle();
+            t.Input();
+
+            Console.WriteLine($"Периметр: {t.Perimeter():F2}");
+            Console.WriteLine($"Площадь: {t.Area():F2}");
+            Console.Write("Тип: ");
+            t.Type();
+        }
+    }
